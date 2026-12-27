@@ -35,7 +35,8 @@ return [
      | by the response status code. Each status code can be set to a specific log
      | level (e.g. ['404' => 'critical']) or use a range (2xx, 3xx, 4xx, 5xx).
      | If the value for a status code is null, the log for that status
-     | code/range won't be logged.
+     | code/range won't be logged. A single level may also be given
+     | as a string, it will be used for every response.
      */
     'level' => [
         '2xx' => 'info',
@@ -46,11 +47,21 @@ return [
 
     /*
      | --------------------------------------------------------------------------
+     | Failure Log Level
+     | --------------------------------------------------------------------------
+     | Set the log level for requests that failed without a complete response, for
+     | example when the connection was refused, was lost or timed out. Set this
+     | to null to not log them.
+     */
+    'failure_level' => 'error',
+
+    /*
+     | --------------------------------------------------------------------------
      | Default Log Message
      | --------------------------------------------------------------------------
      | This configuration option sets the default message that will be used when
      | logging the HTTP client requests and responses. This message is usually
-     | overridden at runtime by the logger class.
+     | overridden by the message given to the log method.
      */
     'message' => 'HTTP Client Request',
 
@@ -58,29 +69,60 @@ return [
      | --------------------------------------------------------------------------
      | Hidden Headers / Parameters
      | --------------------------------------------------------------------------
-     | This configuration option sets the headers that will be masked in the
-     | request log with asterisks. This is useful for hiding sensitive
-     | information like passwords, tokens, etc.
+     | These configuration options set the headers and parameters that will be
+     | masked in the log with asterisks. Names are matched at any depth and
+     | regardless of case, dashes and underscores ("api_key" also matches
+     | "apiKey"). The parameters of both are masked in all logged URLs.
      */
     'hidden_request_headers' => [
         'authorization',
+        'proxy-authorization',
+        'cookie',
         'php-auth-pw',
+        'api-key',
+        'x-api-key',
+        'x-goog-api-key',
+        'private-token',
+        'x-auth-token',
+        'x-amz-security-token',
+        'x-csrf-token',
     ],
 
     'hidden_request_params' => [
         'password',
         'password_confirmation',
+        'current_password',
+        'new_password',
         'token',
+        'access_token',
+        'refresh_token',
+        'id_token',
         'api_token',
         'api_key',
+        'secret',
+        'client_secret',
+        'private_key',
     ],
 
     'hidden_response_headers' => [
-
+        'authorization',
+        'set-cookie',
+        'x-api-key',
+        'x-auth-token',
+        'x-csrf-token',
     ],
 
     'hidden_response_params' => [
-
+        'password',
+        'token',
+        'access_token',
+        'refresh_token',
+        'id_token',
+        'api_token',
+        'api_key',
+        'secret',
+        'client_secret',
+        'private_key',
     ],
 
     /*

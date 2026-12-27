@@ -43,10 +43,10 @@ class ClientLoggerServiceProvider extends ServiceProvider
             array $config = [],
             ?ClientLoggerInterface $logger = null,
         ): PendingRequest {
-            $logger ??= app(ClientLoggerInterface::class);
+            $middleware = new LoggingMiddleware($logger ?? app(ClientLoggerInterface::class), $message, $config);
 
             /** @var PendingRequest $this */
-            return $this->withMiddleware((new LoggingMiddleware($logger))->__invoke($message, $config));
+            return $middleware->attachTo($this);
         });
     }
 }
