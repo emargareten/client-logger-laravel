@@ -2,14 +2,10 @@
 
 namespace Emargareten\ClientLogger;
 
-use Psr\Http\Message\RequestInterface;
-use Psr\Http\Message\ResponseInterface;
-
 interface ClientLoggerInterface
 {
-    public function setMessage(string $message): static;
-
-    public function setConfig(array $config = []): static;
-
-    public function log(RequestInterface $request, ResponseInterface $response): void;
+    /**
+     * Log a request that was either answered or failed.
+     */
+    public function log(LogEntry $entry): void;
 }
